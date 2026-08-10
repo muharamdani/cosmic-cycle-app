@@ -13,7 +13,6 @@ import tempfile
 
 BEGIN_MARKER = "// cosmic-cycle-app: begin"
 END_MARKER = "// cosmic-cycle-app: end"
-KEYCODE_ABOVE_TAB = 49
 MARKED_BLOCK = re.compile(
     rf"(?ms)^[ \t]*{re.escape(BEGIN_MARKER)}\n"
     rf".*?^[ \t]*{re.escape(END_MARKER)}[ \t]*\n?"
@@ -38,15 +37,6 @@ GRAVE_BINDING = re.compile(
     \(
       \s*modifiers:\s*\[(?P<modifiers>[^\]]*)\]\s*,?
       \s*key:\s*"grave"\s*,?
-    \)
-    \s*:
-    """
-)
-PHYSICAL_KEY_BINDING = re.compile(
-    rf"""(?sx)
-    \(
-      \s*modifiers:\s*\[(?P<modifiers>[^\]]*)\]\s*,?
-      \s*keycode:\s*{KEYCODE_ABOVE_TAB}\s*,?
     \)
     \s*:
     """
@@ -76,18 +66,17 @@ def remove_legacy_bindings(content: str) -> str:
 
 
 def reject_conflicts(content: str) -> None:
-    for binding in (GRAVE_BINDING, PHYSICAL_KEY_BINDING):
-        for match in binding.finditer(content):
-            modifiers = {
-                item.strip() for item in match.group("modifiers").split(",")
-                if item.strip()
-            }
-            if modifiers in ({"Alt"}, {"Alt", "Shift"}):
-                rendered = ", ".join(sorted(modifiers))
-                raise ValueError(
-                    f"shortcut conflict on the key above Tab ({rendered}); "
-                    "remove or reassign that binding first"
-                )
+    for match in GRAVE_BINDING.finditer(content):
+        modifiers = {
+            item.strip() for item in match.group("modifiers").split(",")
+            if item.strip()
+        }
+        if modifiers in ({"Alt"}, {"Alt", "Shift"}):
+            rendered = ", ".join(sorted(modifiers))
+            raise ValueError(
+                f"Alt+grave shortcut conflict ({rendered}); "
+                "remove or reassign that binding first"
+            )
 
 
 def managed_block(binary: Path) -> str:
@@ -97,11 +86,11 @@ def managed_block(binary: Path) -> str:
         f"    {BEGIN_MARKER}\n"
         "    (\n"
         "        modifiers: [Alt],\n"
-        f"        keycode: {KEYCODE_ABOVE_TAB},\n"
+        '        key: "grave",\n'
         f"    ): Spawn({command}),\n"
         "    (\n"
         "        modifiers: [Alt, Shift],\n"
-        f"        keycode: {KEYCODE_ABOVE_TAB},\n"
+        '        key: "grave",\n'
         f"    ): Spawn({reverse_command}),\n"
         f"    {END_MARKER}\n"
     )

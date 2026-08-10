@@ -75,8 +75,6 @@ test_surgical_uninstall_and_idempotent_reinstall()
     ) || fail "shortcut backup is not exact"
     assert_contains "$CONFIG_FILE" '// cosmic-cycle-app: begin'
     assert_contains "$CONFIG_FILE" 'modifiers: [Alt, Shift]'
-    [[ $(grep -Fc 'keycode: 49' "$CONFIG_FILE") -eq 2 ]] ||
-        fail "installer did not bind the physical key above Tab"
     assert_not_contains "$CONFIG_FILE" 'cosmic-cycle-app-windows'
     [[ $(grep -Fc '// cosmic-cycle-app: begin' "$CONFIG_FILE") -eq 1 ]] ||
         fail "installer marker is duplicated"

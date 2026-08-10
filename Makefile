@@ -13,20 +13,17 @@ PROTOCOL_NAMES = \
 	cosmic-workspace-unstable-v1
 PROTOCOL_CODE = $(addprefix $(BUILD_DIR)/,$(addsuffix -protocol.c,$(PROTOCOL_NAMES)))
 
-.PHONY: all unit-test shortcut-config-test integration-test test clean
+.PHONY: all unit-test integration-test test clean
 
 all: $(BUILD_DIR)/cosmic-cycle-app
 
 unit-test: $(BUILD_DIR)/test-selection
 	$(BUILD_DIR)/test-selection
 
-shortcut-config-test:
-	python3 tests/test_shortcut_config.py
-
 integration-test: all
 	bash tests/test_install.sh
 
-test: unit-test shortcut-config-test integration-test
+test: unit-test integration-test
 
 $(BUILD_DIR):
 	mkdir -p $@

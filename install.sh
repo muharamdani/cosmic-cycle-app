@@ -136,6 +136,6 @@ printf '%s\n' "${installed_hash%% *}" >"$STATE_DIR/installed-binary.sha256"
 
 printf '\nInstalled without root access:\n'
 printf '  Binary:   %s\n' "$BIN_FILE"
-printf '  Shortcuts: Alt+key above Tab (next), Alt+Shift+key above Tab (previous)\n'
+printf '  Shortcuts: Alt+` (next), Alt+Shift+` (previous)\n'
 printf '  Backup:   %s\n' "$BACKUP_DIR"
 printf 'No logout or restart is required.\n'
