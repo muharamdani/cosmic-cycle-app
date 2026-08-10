@@ -3,9 +3,10 @@
 A small Wayland-native shortcut helper that runs without root privileges and
 cycles through windows of the same application on COSMIC Desktop:
 
-- <kbd>Alt</kbd>+<kbd>`</kbd> → next window of the active application.
-- <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> → previous window of the active
-  application.
+- <kbd>Alt</kbd>+the physical key above <kbd>Tab</kbd> → next window of the
+  active application.
+- <kbd>Alt</kbd>+<kbd>Shift</kbd>+the physical key above <kbd>Tab</kbd> → previous
+  window of the active application.
 
 The project targets COSMIC 1.0 on Pop!_OS 24.04. The helper reads each window's
 `app_id` and activation state through COSMIC's Wayland protocols, then
@@ -156,8 +157,9 @@ To inspect the windows visible to the helper without changing focus:
   and management protocols.
 - Cycling follows the compositor's top-level window order rather than its most
   recently used (MRU) order.
-- The shortcut uses the `grave` key symbol; its physical location depends on
-  the keyboard layout configured in COSMIC.
+- The shortcut is bound to the standard physical key above <kbd>Tab</kbd>
+  (XKB keycode 49), so its printed symbol may be <kbd>`</kbd>, <kbd>^</kbd>,
+  <kbd>°</kbd>, or another layout-specific character.
 
 ## License
 
